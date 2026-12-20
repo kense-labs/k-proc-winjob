@@ -1,6 +1,6 @@
 namespace proc_winjob;
 import std;
-import .internal.core;
+import .internal.proc_winjob_core;
 
 struct JobObject {
     active:    bool    = true,
@@ -20,7 +20,7 @@ fn attach_process(job: JobObject&, pid: i64) -> i64 {
     if !job.active || pid <= 0 || job.max_procs < 1 || job.max_procs > 16 {
         return 1;
     }
-    if core::has_pid(job.pids, job.count, pid) {
+    if proc_winjob_core::has_pid(job.pids, job.count, pid) {
         return 2;
     }
     if job.count >= job.max_procs {
