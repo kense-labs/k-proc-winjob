@@ -1,0 +1,8 @@
+{
+  "scope": "进程作业对象容器，强制活动进程配额上限、拒绝重复挂载与已关闭作业挂载，支持一键终止全部成员进程。",
+  "domain": "作业开关状态、上限 1..3、已有进程数与新 PID 组合，验证配额上限拦截、重复 PID 拒绝与一键清空。",
+  "mutant": [
+    "if job.count >= job.max_procs",
+    "if job.count > job.max_procs"
+  ]
+}
