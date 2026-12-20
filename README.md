@@ -1,6 +1,6 @@
 # k-proc-winjob
 
-K0139 · 作业对象封装 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0139 · 作业对象封装 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 进程作业对象容器，强制活动进程配额上限、拒绝重复挂载与已关闭作业挂载，支持一键终止全部成员进程。
 
@@ -11,7 +11,7 @@ K0139 · 作业对象封装 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import proc_winjob;`：
 
 ```sh
-k add kense-labs/k-proc-winjob --version "^0.1.0"
+k add kense-labs/k-proc-winjob --version "^0.1.1"
 k lock
 k audit
 ```
