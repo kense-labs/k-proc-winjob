@@ -3,8 +3,13 @@
 建议导入名为 `proc_winjob`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-attach_process(input, options) -> Result
-winjob_diagnostic(error) -> Diagnostic
+attach_process(job: JobObject&, pid: i64) -> i64
+detach_process(job: JobObject&, pid: i64) -> i64
+contains_process(job: JobObject&, pid: i64) -> bool
+remaining_slots(job: JobObject&) -> i64
+is_active(job: JobObject&) -> bool
+terminate_all(job: JobObject&) -> i64
+winjob_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

@@ -30,4 +30,11 @@ fn main() {
             }
         }
     }
+    var job = proc_winjob::JobObject { active: true, max_procs: 3, .. };
+    let _ = proc_winjob::attach_process(job, 10);
+    let _ = proc_winjob::attach_process(job, 20);
+    let rd = proc_winjob::detach_process(job, 10);
+    law(k, true, rd == 0 && !proc_winjob::contains_process(job, 10), proc_winjob::contains_process(job, 20) && proc_winjob::remaining_slots(job) == 2); k += 1;
+    let killed = proc_winjob::terminate_all(job);
+    law(k, true, killed == 1 && !proc_winjob::is_active(job), proc_winjob::remaining_slots(job) == 0); k += 1;
 }
