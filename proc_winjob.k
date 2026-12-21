@@ -9,14 +9,14 @@ struct JobObject {
     pids:      i64[16] = [0; 16],
 }
 
-fn winjob_diagnostic(rc: i64) -> const u8[:] {
+inline fn winjob_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "job closed or invalid pid"; }
     if rc == 2 { return "pid already attached"; }
     return "job process limit reached";
 }
 
-fn attach_process(job: JobObject&, pid: i64) -> i64 {
+inline fn attach_process(job: JobObject&, pid: i64) -> i64 {
     if !job.active || pid <= 0 || job.max_procs < 1 || job.max_procs > 16 {
         return 1;
     }
@@ -26,12 +26,12 @@ fn attach_process(job: JobObject&, pid: i64) -> i64 {
     if job.count >= job.max_procs {
         return 3;
     }
-    job.pids[job.count] = pid;
+    job.pids[(job.count) & 15] = pid;
     job.count += 1;
     return 0;
 }
 
-fn terminate_all(job: JobObject&) -> i64 {
+inline fn terminate_all(job: JobObject&) -> i64 {
     let killed = job.count;
     job.count = 0;
     job.active = false;
