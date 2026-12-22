@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `a91c404db97b1ff52ec7bf3d4dcff30f03d6388d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `7089ab525008d3774b2464d80727cf8399690c7d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为进程作业对象容器，强制活动进程配额上限、拒绝重复挂载与已关闭作业挂载，支持一键终止全部成员进程。
-- [独立判据及枚举](model.k) 生成 36 个观察值，期望为真的有 5 个，为假的有 31 个。
+- [独立判据及枚举](model.k) 生成 38 个观察值，期望为真的有 7 个，为假的有 31 个。
 - 输入边界为作业开关状态、上限 1..3、已有进程数与新 PID 组合，验证配额上限拦截、重复 PID 拒绝与一键清空。
-- 契约文件 SHA-256 为 `822c512c183601e69b98786b6f7a5cce93a1be626638dd03089a273deb756ea7`。
+- 契约文件 SHA-256 为 `1e30bafdfc5148fba36a1b90db38c0bcd14e1291e5969df6983d8d527317d8af`。
 
 ## 结果
 
 ```text
-states: 71 generated, 36 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=35 Evaluate=35
+states: 75 generated, 38 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=37 Evaluate=37
 VERDICT: PASS
-states: 73 generated, 37 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=36 Evaluate=36
+states: 77 generated, 39 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=38 Evaluate=38
 VERDICT: PASS
 ```
 
