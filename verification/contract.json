@@ -4,5 +4,12 @@
   "mutant": [
     "if job.count >= job.max_procs",
     "if job.count > job.max_procs"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 38,
+    "prefix": 37,
+    "previousFull": 36,
+    "previousSource": "a91c404db97b1ff52ec7bf3d4dcff30f03d6388d",
+    "preservedRowsSha256": "626356301623a980e018a5776fb6c0f7a715b0d7a674f686baae82033f7cd27a"
+  }
 }
